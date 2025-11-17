@@ -47,13 +47,13 @@ const servicosMockados = {
       imagem: "img/peelingQuimico.png"
     },
     {
-  id: 6,
-  titulo: "Limpeza de Pele Hidratante",
-  descricao: "Procedimento suave para remoção de impurezas e hidratação profunda",
-  duracao: "50 minutos",
-  preco: "R$ 90,00",
-  imagem: "img/limpezaHidratante.png"
-}
+      id: 6,
+      titulo: "Limpeza de Pele Hidratante",
+      descricao: "Procedimento suave para remoção de impurezas e hidratação profunda",
+      duracao: "50 minutos",
+      preco: "R$ 90,00",
+      imagem: "img/limpezaHidratante.png"
+    }
   ],
   banhoErvas: [
     {
@@ -73,22 +73,22 @@ const servicosMockados = {
       imagem: "img/banhoDesintoxicante.png"
     },
     {
-  id: 9,
-  titulo: "Banho Energizante",
-  descricao: "Banho preparado com ervas revigorantes para renovar corpo e mente",
-  duracao: "30 minutos",
-  preco: "R$ 75,00",
-  imagem: "img/banhoEnergizante.png"
-}
+      id: 9,
+      titulo: "Banho Energizante",
+      descricao: "Banho preparado com ervas revigorantes para renovar corpo e mente",
+      duracao: "30 minutos",
+      preco: "R$ 75,00",
+      imagem: "img/banhoEnergizante.png"
+    }
   ]
 };
 
 const agendamentos = [
-    { "dia": "2025-11-15", "horario": "14:00" },
-    { "dia": "2025-11-20", "horario": "10:00" },
-    { "dia": "2025-11-24", "horario": "14:00" },
-    { "dia": "2025-11-27", "horario": "15:00" },
-    { "dia": "2025-11-17", "horario": "16:00" }
+  { "dia": "2025-11-15", "horario": "14:00" },
+  { "dia": "2025-11-17", "horario": "10:00" },
+  { "dia": "2025-11-24", "horario": "14:00" },
+  { "dia": "2025-11-27", "horario": "15:00" },
+  { "dia": "2025-11-17", "horario": "16:00" }
 ];
 
 
@@ -108,9 +108,6 @@ function inicializarAgendamentos() {
   }
 }
 
-// Exemplo de uso:
-inicializarAgendamentos();
-
 function agendarHorario(diaSelecionado, horarioSelecionado) {
   const index = agendamentos.findIndex(
     item => item.dia === diaSelecionado && item.horario === horarioSelecionado
@@ -125,10 +122,10 @@ function agendarHorario(diaSelecionado, horarioSelecionado) {
 }
 
 function confirmarAgendamento() {
-      const dia = document.getElementById("data").value;
-      const horario = document.getElementById("hora").value;
+  const dia = document.getElementById("data").value;
+  const horario = document.getElementById("hora").value;
 
-      agendarHorario(dia, horario);
+  agendarHorario(dia, horario);
 }
 
 // ----------------------------------------------------------------
@@ -137,9 +134,9 @@ function confirmarAgendamento() {
 
 function renderizarHorarios(agendamentos, seletorLista) {
   const lista = document.querySelector(seletorLista);
-  if (!lista) return;
+  if (!lista) return console.log('erro ao achar listaAgendamentos');
+  if (!agendamentos) return console.log('erro ao achar agendamentos');
 
-  // Limpa conteúdo anterior
   lista.innerHTML = "";
 
   // Se não houver horários
@@ -148,14 +145,13 @@ function renderizarHorarios(agendamentos, seletorLista) {
     return;
   }
 
-  // Lista UL
   const ul = document.createElement("ul");
   ul.style.listStyle = "none";
   ul.style.padding = "0";
 
   // Cada horário
   agendamentos.forEach((agendamento, i) => {
-  const dataFormatada = agendamento.dia.split('-').reverse().join('-');
+    const dataFormatada = agendamento.dia.split('-').reverse().join('-');
 
     const li = document.createElement("li");
     li.innerHTML = `<strong>Opção ${i + 1}:</strong> ${dataFormatada} às ${agendamento.horario}`;
@@ -179,12 +175,12 @@ function renderizarServicos() {
   Object.keys(servicosMockados).forEach((categoria) => {
 
     const h2 = document.createElement('h2');
-    h2.textContent = categoria === 'massagens' ? 'Massagens' : 
-                     categoria === 'limpezaPele' ? 'Limpeza de Pele' : 
-                     'Banho de Ervas';
+    h2.textContent = categoria === 'massagens' ? 'Massagens' :
+      categoria === 'limpezaPele' ? 'Limpeza de Pele' :
+        'Banho de Ervas';
     paginaServicos.appendChild(h2);
 
-    
+
     const divCategoria = document.createElement('div');
     divCategoria.className = 'categoria';
 
@@ -214,7 +210,7 @@ function renderizarServicos() {
  */
 function renderizarServicosDestaque() {
   const secaoDestaque = document.querySelector('.grid-destaque');
-  
+
   if (!secaoDestaque) return;
 
   // Obtém os 3 primeiros serviços de todas as categorias
@@ -223,7 +219,7 @@ function renderizarServicosDestaque() {
     servicosDestaque = servicosDestaque.concat(servicosMockados[categoria]);
   });
 
-   servicosDestaque.sort(() => Math.random() - 0.5);
+  servicosDestaque.sort(() => Math.random() - 0.5);
   servicosDestaque = servicosDestaque.slice(0, 3);
 
   // Limpa e renderiza
@@ -354,16 +350,16 @@ function gerarHorariosPorData(dataSelecionada, idSelect) {
 
 // ----------------------------------------------------------------------------------------------------------
 
-document.addEventListener('DOMContentLoaded', function() {
-
+document.addEventListener('DOMContentLoaded', function () {
+  inicializarAgendamentos();
+  renderizarHorarios(agendamentos, '.listaAgendamentos');
+  configurarCamposFormulario(agendamentos);
   renderizarServicos();
   renderizarServicosDestaque();
-  renderizarHorarios(agendamentos, '.listaAgendamentos');
 
   // Preencher datas e horários válidos no formulário
-  configurarCamposFormulario(agendamentos);
 
-  document.addEventListener('click', function(event) {
+  document.addEventListener('click', function (event) {
     if (event.target.classList.contains('agendar')) {
       event.preventDefault();
 
